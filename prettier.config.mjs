@@ -1,1 +1,1 @@
-export { default } from '@sargonpiraev/prettier-config'
+export { default } from '@sargonpiraev/shared/prettier-config'

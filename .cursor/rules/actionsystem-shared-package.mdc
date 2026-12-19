@@ -1,0 +1,18 @@
+---
+description: Action Systems install @sargonpiraev/shared from a Git link pinned to a commit SHA.
+alwaysApply: true
+---
+
+# Shared package
+
+Install `@sargonpiraev/shared` from Git. Pin a commit SHA:
+
+```bash
+npm install git+ssh://git@github.com/sargonpiraev/shared.git#<commit-sha>
+```
+
+`package.json` keeps that git link. `prepare` builds the package before pack. Import the subpath the stack uses, such as `@sargonpiraev/shared/pulumi-actionsystem`.
+
+Do not put a token in the dependency URL. Use SSH or a git credential helper. HTTPS works when the caller can read `sargonpiraev/shared`.
+
+This repository is private. Do not `npm publish` `@sargonpiraev/shared`.

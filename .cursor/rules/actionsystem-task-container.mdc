@@ -1,0 +1,18 @@
+---
+description: The Action System task container lives on ActionSystemArgs.task in the child stack.
+alwaysApply: true
+---
+
+# Task container
+
+The task container lives on `task` in `apps/pulumi/resources/actionsystem.index.ActionSystem.<name>.ts`. That arg is the source of truth.
+
+`provider` is `jira`, `linear`, or `google-tasks`. `kind` names the container kind. Jira kind `epic` is allowed. Jira uses `site`. Linear uses `workspace`. Google Tasks may omit `workspace` until a real workspace is recorded. `mode` is `create` or `import`. Import requires `id` or `key`. Create may omit `id` and `key`.
+
+The component accepts `task` and does not create or import a live Jira, Linear, or Google Tasks container yet.
+
+Do not invent provider, kind, site, workspace, id, or key. If provider, kind, or mode were not supplied, leave `task` unset and say so.
+
+Registry Action Systems except `shared` are in scope. `shared` has no task container.
+
+Do not add the container to the Main registry. Do not record it in clone-root `task-container.json`.

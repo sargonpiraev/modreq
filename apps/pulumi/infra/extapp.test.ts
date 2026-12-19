@@ -6,7 +6,7 @@ import * as pulumi from '@pulumi/pulumi'
 import { EXTAPP_TYPE, Extapp, repoHasExtapp } from '@sargonpiraev/pulumi-apps'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const repoRoot = path.resolve(__dirname, '..')
+const repoRoot = path.resolve(__dirname, '../../..')
 
 const registered: Array<{ type: string; name: string }> = []
 

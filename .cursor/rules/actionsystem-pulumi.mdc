@@ -1,0 +1,14 @@
+---
+description: Each Action System owns its Pulumi program at apps/pulumi. Main does not own another system's stack.
+alwaysApply: true
+---
+
+# apps/pulumi
+
+Each Action System owns its Pulumi program at `apps/pulumi`. That directory is the stack. Keep `Pulumi.yaml` with `main: main.ts`, `main.ts`, and `resources/`. Resource files are `provider.module.Type.logical.ts`.
+
+The Action System component lives in that stack as `resources/actionsystem.index.ActionSystem.<name>.ts`. Root scripts `pulumi:import`, `pulumi:preview`, and `pulumi:up` call `node_modules/@sargonpiraev/shared/scripts/pulumi-app.mjs`.
+
+Main's stack creates GitHub repositories. It does not create Slack channels, Habitify habits, Cursor projects, or another Action System's infrastructure.
+
+Apply a stack only when the request asks for `pulumi up`. Preview first.

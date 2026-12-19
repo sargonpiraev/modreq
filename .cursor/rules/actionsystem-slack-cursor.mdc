@@ -1,0 +1,14 @@
+---
+description: Each Action System has one Slack channel and one Cursor project attached to its GitHub repository with startingRef main.
+alwaysApply: true
+---
+
+# Slack channel and Cursor project
+
+Every Action System has one Slack channel and one Cursor project. The Action System pack in `@sargonpiraev/shared/pulumi-actionsystem` declares both.
+
+The Cursor project uses the looked-up repository URL and `startingRef` `main`. Create attaches `repos: [{ url, startingRef: "main" }]`.
+
+An Action System that already has a Cursor project sets `cursor.importId` to that project's id before the next update. Recreate a Cursor project only when the request asks for that recreate, so the new project is created with the repository attached.
+
+Keep existing Slack channels. Delete archives a channel this component created. Do not delete a Slack channel unless the request asks for that delete.

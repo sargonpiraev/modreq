@@ -1,0 +1,12 @@
+---
+description: Habitify habits are optional. Create a habit only when the Action System lists it.
+alwaysApply: true
+---
+
+# Habitify
+
+Habitify habits are optional. An Action System creates habits only when `habitify.habits` lists them. Omit the list, or pass an empty list, to create none.
+
+`category: "personal"` uses the existing Habitify area Personal. `category: "work"` uses Work. The component looks the area up. It does not create an area.
+
+Adopt an existing habit with `importId`. Do not invent habits for a new Action System unless the request lists them.

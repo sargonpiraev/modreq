@@ -1,5 +1,5 @@
 {
-  "$schema": "./node_modules/@sargonpiraev/configlint-config/build/templates/project__project.json.schema.json",
+  "$schema": "./node_modules/@sargonpiraev/shared/packages/configlint-config/templates/project__project.json.schema.json",
   "name": "modreq",
   "metadata": {
     "portBegins": 50400

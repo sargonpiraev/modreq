@@ -1,0 +1,14 @@
+---
+description: New Action System repositories start from the GitHub template sargonpiraev/actionsystem-template.
+alwaysApply: true
+---
+
+# Template repository
+
+New Action System repositories start from `sargonpiraev/actionsystem-template`. That repository is a private GitHub template.
+
+GitHub copies the template files as they are. After the repository exists, replace the placeholder name `actionsystem` with the repository name in `apps/pulumi/Pulumi.yaml`, `apps/pulumi/github.Repository.ts`, `apps/pulumi/main.ts`, and `apps/pulumi/resources/actionsystem.index.ActionSystem.actionsystem.ts`. Rename that resource file to `actionsystem.index.ActionSystem.<name>.ts`.
+
+The template pins `@sargonpiraev/shared` and declares the Slack channel and the Cursor project. Main owns `github.Repository`. The new stack does not construct that resource.
+
+Seeding `apps/pulumi` stays manual. Main creates the GitHub repository. It does not copy the template into the new repository.

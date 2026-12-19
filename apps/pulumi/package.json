@@ -1,0 +1,18 @@
+{
+  "name": "pulumi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@pulumi/github": "6.15.1",
+    "@pulumi/pulumi": "3.279.0",
+    "@sargonpiraev/shared": "git+ssh://git@github.com/sargonpiraev/shared.git#102acf825be4903824adeb47a75ca7e62fd38461"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.2"
+  }
+}

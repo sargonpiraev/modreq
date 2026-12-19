@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { repoHasApp, repoHasExtapp, repoHasMobapp, repoHasWebapp } from '@sargonpiraev/pulumi-apps'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const repoRoot = path.resolve(__dirname, '..')
+const repoRoot = path.resolve(__dirname, '../../..')
 const indexSource = fs.readFileSync(path.join(__dirname, 'index.ts'), 'utf8')
 
 function stripTsComments(source: string): string {

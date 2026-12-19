@@ -1,0 +1,17 @@
+---
+description: Action System harness scripts run shared fslint and configlint presets from @sargonpiraev/shared.
+alwaysApply: true
+---
+
+# Harness scripts
+
+File structure lint and config lint use the presets in `@sargonpiraev/shared`. Do not copy those leaves into the Action System repository.
+
+Clone-root scripts:
+
+- `test:fslint` and `nx:test:fslint` run `alint check -c .alint.fslint.yaml`
+- `test:configlint` and `nx:test:configlint` run `alint check -c .alint.configlint.yaml`
+
+`.alint.fslint.yaml` extends `./node_modules/@sargonpiraev/shared/packages/fslint-config/`. `.alint.configlint.yaml` extends `./node_modules/@sargonpiraev/shared/packages/configlint-config/`.
+
+The clone-root `package.json` keeps the portfolio script contract from shared configlint, including `test:eslint`, `test:format`, `test:check-types`, `test:unit`, `pulumi:import`, `pulumi:preview`, and `pulumi:up`.

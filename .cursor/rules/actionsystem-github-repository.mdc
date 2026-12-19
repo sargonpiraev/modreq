@@ -1,0 +1,14 @@
+---
+description: Main owns github.Repository. An Action System looks the repository up and records ownerStack main.
+alwaysApply: true
+---
+
+# GitHub repository ownership
+
+Main owns `github.Repository` for every Action System repository. Main's `apps/pulumi` stack imports or creates that resource with `protect`.
+
+An Action System stack looks the repository up. It does not construct `github.Repository`.
+
+`apps/pulumi/github.Repository.ts` records ownership. An Action System sets `ownerStack: "main"`. That file does not construct a second repository and does not use `autoInit`.
+
+Do not recreate an existing GitHub repository. Do not move repository ownership out of Main unless the request says so.

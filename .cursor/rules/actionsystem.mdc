@@ -1,0 +1,15 @@
+---
+description: An Action System is an independent private repository for one direction of activity. Action Systems are architecturally equal.
+alwaysApply: true
+---
+
+# Action System
+
+An Action System is an independent unit for one direction of activity. Action Systems are architecturally equal.
+
+- Each Action System has its own private GitHub repository.
+- Each Action System manages its own tasks, product code, infrastructure, and integrations.
+- `shared` is internal reuse of code and engineering standards. It is not a product repository and not a task tracker.
+- Public product repositories stay independent. They build without private internal code.
+
+Main is the root Action System. It owns the registry, GitHub repository creation, and the local workspace. Product code, infrastructure, and integrations stay in the Action System that owns them.

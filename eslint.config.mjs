@@ -1,8 +1,9 @@
-import project from '@sargonpiraev/eslint-config/project'
+import project from '@sargonpiraev/shared/eslint-config/project'
 
 export default [
   {
     ignores: [
+      'apps/pulumi/**',
       '**/build/**',
       '**/.output/**',
       '**/storybook-static/**',

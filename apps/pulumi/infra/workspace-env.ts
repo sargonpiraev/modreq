@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-/** Load in-repo `pulumi/.env` (symlink to the workspace vault after `npm run link:envs`). */
+/** Load in-repo `apps/pulumi/infra/.env` (symlink to the workspace vault after `npm run link:envs`). */
 
 export function readEnvFile(filePath: string): Record<string, string> {
   const out: Record<string, string> = {}
@@ -35,7 +35,7 @@ export function loadWorkspaceEnv(fromDir: string = process.cwd()): string {
   const envPath = path.join(path.resolve(fromDir), '.env')
   if (!fs.existsSync(envPath)) {
     throw new Error(
-      `pulumi/.env missing at ${envPath} — run \`npm run link:envs\` from the meta workspace`
+      `apps/pulumi/infra/.env missing at ${envPath} — run \`npm run link:envs\` from the meta workspace`
     )
   }
   applyEnv(readEnvFile(envPath))

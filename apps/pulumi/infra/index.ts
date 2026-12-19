@@ -7,14 +7,14 @@ import {
   repoHasExtapp,
   repoHasWebapp,
 } from '@sargonpiraev/pulumi-apps'
-import { webapp } from '../apps/webapp/pulumi.ts'
-import { cwsItemIdValue, cwsItemSlugValue, extapp } from '../apps/extapp/pulumi.ts'
+import { webapp } from '../../../apps/webapp/pulumi.ts'
+import { cwsItemIdValue, cwsItemSlugValue, extapp } from '../../../apps/extapp/pulumi.ts'
 
 /**
  * Official providers: GCP via shared Extapp (CWS item id; metrics scrape is meta chrome-vm).
  */
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const repoRoot = path.resolve(__dirname, '..')
+const repoRoot = path.resolve(__dirname, '../../..')
 process.env.PATH = `${path.join(__dirname, 'node_modules', '.bin')}:${process.env.PATH ?? ''}`
 loadWorkspaceEnv(__dirname)
 

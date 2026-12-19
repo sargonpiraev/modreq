@@ -1,20 +1,16 @@
 # yaml-language-server: $schema=https://alint.org/_alint/configuration/schema.json
-# Product shape via @sargonpiraev/fslint-config (install the package).
+# Product consumer: file structure presets from @sargonpiraev/shared.
 version: 1
-# Linked @sargonpiraev/fslint-config realpaths into sibling shared/; alint requires this.
-allow_out_of_root: true
+
 respect_gitignore: false
-ignore:
-  - 'node_modules/'
-  - '**/node_modules/'
-  - '.git/'
-  - '**/.git/'
+
 extends:
-  - ./node_modules/@sargonpiraev/fslint-config/project.yaml
-  - ./node_modules/@sargonpiraev/fslint-config/project__apps__webapp.yaml
-  - ./node_modules/@sargonpiraev/fslint-config/project__apps__mobapp.yaml
-  - ./node_modules/@sargonpiraev/fslint-config/project__apps__extapp.yaml
-  - ./node_modules/@sargonpiraev/fslint-config/project__apps__localproxy.yaml
-  - ./node_modules/@sargonpiraev/fslint-config/project__packages__oapi-client.yaml
-  - ./node_modules/@sargonpiraev/fslint-config/project__packages__db-client.yaml
-  - ./node_modules/@sargonpiraev/fslint-config/project__packages__scrape-client.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__apps__webapp.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__apps__mobapp.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__apps__extapp.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__apps__localproxy.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__packages__oapi-client.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__packages__db-client.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__packages__scrape-client.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__pulumi.yaml

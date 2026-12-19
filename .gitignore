@@ -14,8 +14,8 @@ node_modules
 .env.production.local
 
 # Pulumi secrets / local backend (do not ignore pulumi/ tree)
-pulumi/.env
-pulumi/.pulumi/
+apps/pulumi/infra/.env
+apps/pulumi/infra/.pulumi/
 
 # Testing
 coverage
@@ -50,3 +50,8 @@ yarn-error.log*
 # Lefthook personal overrides (optional; never commit)
 lefthook-local.yml
 lefthook-local.yaml
+
+# Action System stack
+apps/pulumi/.env
+apps/pulumi/infra/.env
+apps/pulumi/infra/.pulumi/

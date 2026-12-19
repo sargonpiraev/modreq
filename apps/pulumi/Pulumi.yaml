@@ -1,0 +1,10 @@
+name: modreq
+main: main.ts
+runtime:
+  name: nodejs
+  options:
+    typescript: false
+    nodeargs: '--import tsx/esm'
+description: modreq Action System
+backend:
+  url: https://api.pulumi.com
