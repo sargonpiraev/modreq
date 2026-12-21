@@ -24,12 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup-node-npm-ci
         with:
-          node-version: 24
-          cache: npm
-
-      - run: npm ci
+          shared-read-token: ${{ secrets.SHARED_READ_TOKEN }}
 
       - run: npm run build --workspace=webapp
 

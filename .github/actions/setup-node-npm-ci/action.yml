@@ -1,0 +1,121 @@
+name: Setup Node + npm ci
+description: Node 24, npm cache, install dependencies
+
+inputs:
+  shared-read-token:
+    description: Token that can read private sargonpiraev/shared for npm git dependencies
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+        cache: npm
+
+    - name: Allow npm to read private shared
+      if: ${{ inputs.shared-read-token != '' }}
+      shell: bash
+      env:
+        SHARED_READ_TOKEN: ${{ inputs.shared-read-token }}
+      run: |
+        set -euo pipefail
+        basic="$(printf 'x-access-token:%s' "$SHARED_READ_TOKEN" | base64 -w0)"
+        echo "::add-mask::${basic}"
+
+        rewrite_dir="$(mktemp -d)"
+        restore_auth() {
+          if [ -f "$rewrite_dir/files" ]; then
+            while IFS= read -r file; do
+              [ -n "$file" ] && git checkout -- "$file"
+            done < "$rewrite_dir/files"
+          fi
+          if [ -f "$rewrite_dir/creds" ]; then
+            while IFS="$(printf '\t')" read -r bak dest; do
+              [ -n "$bak" ] && [ -f "$bak" ] && mv "$bak" "$dest"
+            done < "$rewrite_dir/creds"
+          fi
+          git config --global --unset-all http.https://github.com/.extraheader || true
+          rm -rf "$rewrite_dir"
+        }
+        trap restore_auth EXIT
+
+        # checkout v6 keeps the job token in an includeIf credentials file.
+        # Point those headers at SHARED_READ_TOKEN so npm can fetch private shared.
+        : > "$rewrite_dir/creds"
+        i=0
+        while IFS= read -r cred; do
+          [ -f "$cred" ] || continue
+          case "$cred" in
+            *git-credentials-*.config) ;;
+            *) continue ;;
+          esac
+          bak="$rewrite_dir/cred-$i"
+          cp "$cred" "$bak"
+          printf '%s\t%s\n' "$bak" "$cred" >> "$rewrite_dir/creds"
+          python3 -c 'import pathlib,re,sys; p=pathlib.Path(sys.argv[1]); p.write_text(re.sub(r"AUTHORIZATION: basic \S+", "AUTHORIZATION: basic "+sys.argv[2], p.read_text()))' "$cred" "$basic"
+          i=$((i + 1))
+        done < <(git config --local --get-regexp '^includeif\.gitdir:' | awk '{print $2}' | sort -u || true)
+
+        git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic ${basic}"
+
+        n="${GIT_CONFIG_COUNT:-0}"
+        export GIT_CONFIG_COUNT=$((n + 4))
+        export "GIT_CONFIG_KEY_${n}=http.https://github.com/.extraheader"
+        export "GIT_CONFIG_VALUE_${n}=AUTHORIZATION: basic ${basic}"
+        export "GIT_CONFIG_KEY_$((n + 1))=url.https://github.com/.insteadOf"
+        export "GIT_CONFIG_VALUE_$((n + 1))=ssh://git@github.com/"
+        export "GIT_CONFIG_KEY_$((n + 2))=url.https://github.com/.insteadOf"
+        export "GIT_CONFIG_VALUE_$((n + 2))=git@github.com:"
+        export "GIT_CONFIG_KEY_$((n + 3))=url.https://github.com/.insteadOf"
+        export "GIT_CONFIG_VALUE_$((n + 3))=git+ssh://git@github.com/"
+
+        # npm resolves lockfile git+ssh URLs before insteadOf; rewrite to HTTPS for this install.
+        python3 -c 'import os,pathlib,sys
+        out=pathlib.Path(sys.argv[1])
+        replacements=(("git+ssh://git@github.com/","git+https://github.com/"),("ssh://git@github.com/","https://github.com/"),("git@github.com:","https://github.com/"))
+        changed=[]
+        for root, dirs, files in os.walk("."):
+            dirs[:] = [d for d in dirs if d not in {".git", "node_modules"}]
+            for name in files:
+                if name not in {"package.json", "package-lock.json"}:
+                    continue
+                path = pathlib.Path(root) / name
+                before = path.read_text()
+                after = before
+                for old, new in replacements:
+                    after = after.replace(old, new)
+                if after != before:
+                    path.write_text(after)
+                    changed.append(str(path))
+        out.write_text("\n".join(changed) + ("\n" if changed else ""))
+        ' "$rewrite_dir/files"
+
+        npm ci
+
+    - name: Install npm dependencies
+      if: ${{ inputs.shared-read-token == '' }}
+      shell: bash
+      run: npm ci
+
+    - name: Materialize apps/* .env from examples
+      shell: bash
+      run: |
+        set -euo pipefail
+        find ./apps -name '.env.example' -not -path '*/node_modules/*' | while IFS= read -r example; do
+          dest="${example%.example}"
+          if [ ! -f "$dest" ]; then
+            cp "$example" "$dest"
+          fi
+          while IFS= read -r line || [ -n "$line" ]; do
+            case "$line" in
+              ''|'#'*) continue ;;
+            esac
+            key="${line%%=*}"
+            val="${line#*=}"
+            [ -z "$val" ] && continue
+            printf '%s=%s\n' "$key" "$val" >> "$GITHUB_ENV"
+          done < "$dest"
+        done

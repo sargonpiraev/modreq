@@ -22,7 +22,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: true
 
-      - uses: sargonpiraev/shared/.github/actions/setup-node-npm-ci@main
+      - uses: ./.github/actions/setup-node-npm-ci
+        with:
+          shared-read-token: ${{ secrets.SHARED_READ_TOKEN }}
 
       - name: Release extension
         run: npx semantic-release
