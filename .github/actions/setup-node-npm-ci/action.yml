@@ -42,8 +42,12 @@ runs:
         }
         trap restore_auth EXIT
 
-        # checkout v6 keeps the job token in an includeIf credentials file.
-        # Point those headers at SHARED_READ_TOKEN so npm can fetch private shared.
+        # checkout v4 stores the job token in local extraheader.
+        # checkout v6 stores it in includeIf credentials files.
+        # A second Authorization header makes GitHub return 400.
+        git config --local --unset-all http.https://github.com/.extraheader || true
+        git config --global --unset-all http.https://github.com/.extraheader || true
+
         : > "$rewrite_dir/creds"
         i=0
         while IFS= read -r cred; do
@@ -55,22 +59,20 @@ runs:
           bak="$rewrite_dir/cred-$i"
           cp "$cred" "$bak"
           printf '%s\t%s\n' "$bak" "$cred" >> "$rewrite_dir/creds"
-          python3 -c 'import pathlib,re,sys; p=pathlib.Path(sys.argv[1]); p.write_text(re.sub(r"AUTHORIZATION: basic \S+", "AUTHORIZATION: basic "+sys.argv[2], p.read_text()))' "$cred" "$basic"
+          python3 -c 'import pathlib,re,sys; p=pathlib.Path(sys.argv[1]); p.write_text(re.sub(r"(?im)^[ \t]*extraheader = AUTHORIZATION: basic \S+\n?", "", p.read_text()))' "$cred"
           i=$((i + 1))
         done < <(git config --local --get-regexp '^includeif\.gitdir:' | awk '{print $2}' | sort -u || true)
 
         git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic ${basic}"
 
         n="${GIT_CONFIG_COUNT:-0}"
-        export GIT_CONFIG_COUNT=$((n + 4))
-        export "GIT_CONFIG_KEY_${n}=http.https://github.com/.extraheader"
-        export "GIT_CONFIG_VALUE_${n}=AUTHORIZATION: basic ${basic}"
+        export GIT_CONFIG_COUNT=$((n + 3))
+        export "GIT_CONFIG_KEY_${n}=url.https://github.com/.insteadOf"
+        export "GIT_CONFIG_VALUE_${n}=ssh://git@github.com/"
         export "GIT_CONFIG_KEY_$((n + 1))=url.https://github.com/.insteadOf"
-        export "GIT_CONFIG_VALUE_$((n + 1))=ssh://git@github.com/"
+        export "GIT_CONFIG_VALUE_$((n + 1))=git@github.com:"
         export "GIT_CONFIG_KEY_$((n + 2))=url.https://github.com/.insteadOf"
-        export "GIT_CONFIG_VALUE_$((n + 2))=git@github.com:"
-        export "GIT_CONFIG_KEY_$((n + 3))=url.https://github.com/.insteadOf"
-        export "GIT_CONFIG_VALUE_$((n + 3))=git+ssh://git@github.com/"
+        export "GIT_CONFIG_VALUE_$((n + 2))=git+ssh://git@github.com/"
 
         # npm resolves lockfile git+ssh URLs before insteadOf; rewrite to HTTPS for this install.
         python3 -c 'import os,pathlib,sys
